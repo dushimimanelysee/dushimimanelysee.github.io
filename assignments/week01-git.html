@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git and GitHub | Dushimimana Elysee</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a class="brand" href="../index.html">ELYSEE.</a><div><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../assignments/week01-git.html" class=on>Git and GitHub</a><a href="../assignments/week01-editor.html">Code Editor</a><a href="../assignments/week02-website.html">Website</a><a href="../public-speaking.html">Public Speaking</a></div></nav>
+<header><p class="tag">Assignment 01 / Task 1</p><h1>Git and GitHub</h1><p>The task: set up Git and GitHub with SSH, create the repository for my website, then commit and push a file.</p></header>
+<section><h2>What I did</h2><ol><li><h3>Create a GitHub account</h3><p>I signed up at github.com with the username dushimimanelysee.</p><figure><img src="../images/assignments/github-dashboard.png" alt="My GitHub dashboard after signing up"><figcaption>My GitHub dashboard after signing up</figcaption></figure></li><li><h3>Create the repository</h3><p>I created a public repository named dushimimanelysee.github.io.</p><figure><img src="../images/assignments/repository.png" alt="My new public repository"><figcaption>My new public repository</figcaption></figure></li><li><h3>Set my name and email in Git Bash</h3><p>These save the name and email used on my commits. The last command lists them.</p><pre><code>git config --global user.name "Dushimimana Elysee"
+git config --global user.email "dushimimanaelysee47@gmail.com"
+git config --global --list</code></pre><figure><img src="../images/assignments/git-config.png" alt="My name and email saved, after two wrong attempts"><figcaption>My name and email saved, after two wrong attempts</figcaption></figure></li><li><h3>Create an SSH key</h3><p>This creates the key pair. I pressed Enter at each question.</p><pre><code>ssh-keygen -t ed25519 -C "dushimimanaelysee47@gmail.com"</code></pre><figure><img src="../images/assignments/ssh-key.png" alt="SSH key created"><figcaption>SSH key created</figcaption></figure></li><li><h3>Add the key to GitHub</h3><p>This copies the public key. I pasted it in GitHub under Settings, SSH and GPG keys, New SSH key.</p><pre><code>clip < ~/.ssh/id_ed25519.pub</code></pre><div class="todo"><strong>To do:</strong> Add a screenshot of your SSH and GPG keys page.</div></li><li><h3>Test the connection</h3><p>I typed yes when asked, and GitHub greeted me by my username.</p><pre><code>ssh -T git@github.com</code></pre><figure><img src="../images/assignments/ssh-test.png" alt="Successful SSH test"><figcaption>Successful SSH test</figcaption></figure></li><li><h3>Clone the repository</h3><p>Clone copies the repository to my computer and cd enters the folder.</p><pre><code>git clone git@github.com:dushimimanelysee/dushimimanelysee.github.io.git
+cd ~/dushimimanelysee.github.io</code></pre><figure><img src="../images/assignments/git-clone.png" alt="Cloning the empty repository"><figcaption>Cloning the empty repository</figcaption></figure></li><li><h3>Add a file, commit and push</h3><p>echo creates the file, add selects it, commit saves a version, branch names the branch main, push uploads it and log lists the commits.</p><pre><code>echo "My portfolio" > README.md
+git add README.md
+git commit -m "Add README"
+git branch -M main
+git push -u origin main
+git log --oneline</code></pre><figure><img src="../images/assignments/git-log.png" alt="Commit, push and git log --oneline"><figcaption>Commit, push and git log --oneline</figcaption></figure></li></ol></section>
+<section><h2>Problems and how I solved them</h2><ul><li><strong>"unable to read config file .gitconfig".</strong> I had not set my name and email yet. Setting them created the file.</li><li><strong>"key does not contain a section".</strong> I typed my username where user.name belongs. I used user.name exactly.</li><li><strong>"Too many arguments" from ssh-keygen.</strong> I typed -c instead of capital -C.</li><li><strong>"not a git repository".</strong> I misspelled the folder name, so I was not inside my project.</li><li><strong>"Repository not found".</strong> My username was misspelled in the address. I corrected it, because it differs from my email by one letter.</li></ul></section>
+<section><h2>What I learned</h2><div class="todo"><strong>To do:</strong> Write 3 to 4 sentences in your own words.</div></section>
+<section><h2>Files and references</h2><ul><li><a href="https://git-scm.com/doc">Git documentation</a></li><li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">GitHub: connecting with SSH</a></li><li>Claude (AI assistant by Anthropic): helped me write the code, text and steps</li></ul></section>
+
+<footer>&copy; 2026 Dushimimana Elysee &middot; Applied Geology</footer>
+</body>
+</html>
